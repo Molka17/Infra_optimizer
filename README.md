@@ -33,6 +33,12 @@ detected anomaly with severity, one recommendation per anomaly episode, and a
 summary of the current service status. The report is meant to support a
 human decision, not to act on the infrastructure automatically.
 
+### Stack Decision
+
+I chose **Python** for its simplicity, readability, and flexibility. It provides built-in support for JSON file handling, making it a natural choice for loading, validating, processing, and generating infrastructure reports.
+
+Its modular structure also makes it easy to organize the application into independent nodes, keeping the code maintainable and easy to extend.
+
 ### Processing pipeline
 
 The pipeline runs in six steps, orchestrated by `infra_optimizer/main.py`:
