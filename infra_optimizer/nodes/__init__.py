@@ -1,0 +1,1 @@
+"""Pipeline nodes (stubs for the first setup step)."""
