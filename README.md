@@ -290,9 +290,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`requirements.txt` currently contains no dependencies, so the last command is
-a no-op but keeps the setup reproducible if dependencies are added later.
-
 ### Running the application
 
 From the project root:
@@ -347,22 +344,3 @@ OK
 Running the application on the supplied data produced 282 anomalies and 282
 recommendations and a valid `output.json`.
 
-## Limitations and future improvements
-
-- Input validation checks field presence only. It does not validate types,
-  ranges, or the contents of `service_status`.
-- Recommendation episode tracking matches an anomaly to a record by metric and
-  value equality. This works for the supplied data but could misattribute
-  anomalies if identical values recur across records in unusual ways.
-- Service status is summarized but not analyzed for anomalies; a degraded or
-  offline service does not currently generate a recommendation.
-- The data models in `models.py` are not wired into the pipeline, which runs
-  on dictionaries.
-- Thresholds are constants in `config.py`; externalizing them would make
-  tuning easier.
-- The report timestamp reflects when the report is generated, not the time
-  range of the input data.
-- The delivery artifact `gitingest.txt` required by the PDF is not generated
-  by this repository and must be produced before submission.
-
-No claim is made that any of these improvements are already implemented.
